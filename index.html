@@ -4,8 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f7" />
+    <script>
+      // the chosen theme, before anything is drawn (see lib/theme.ts)
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("kayas-theme"); } catch (e) {}
+        var dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        if (dark) document.querySelector('meta[name="theme-color"]').content = "#000000";
+      })();
+    </script>
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -15,8 +24,14 @@
     <meta name="apple-mobile-web-app-title" content="The Kayas" />
     <meta name="application-name" content="The Kayas" />
     <meta name="robots" content="noindex" />
-    <script type="module" crossorigin src="./assets/index-DBld-gWh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DiQd-4cX.css">
+    <!-- what a chat app shows under an invite link -->
+    <meta name="description" content="Shared lists, plans and chats for a family or a small team." />
+    <meta property="og:title" content="The Kayas" />
+    <meta property="og:description" content="Shared lists, plans and chats for a family or a small team." />
+    <meta property="og:image" content="https://celalcelikkaya.github.io/kayas/icon-512.png" />
+    <meta property="og:type" content="website" />
+    <script type="module" crossorigin src="./assets/index-CbfmYVjN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BzDAWTON.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
